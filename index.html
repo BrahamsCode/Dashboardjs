@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サロンダッシュボード</title>
+    
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="dashboard.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>サロンダッシュボード</h1>
+                <div class="header-date">2024年12月15日（日）</div>
+            </div>
+            <select class="store-selector">
+                <option>全店舗</option>
+                <option>店舗A</option>
+                <option>店舗B</option>
+                <option>店舗C</option>
+            </select>
+        </div>
+
+        <!-- SECCIÓN DE FILTROS Y STATS JUNTOS -->
+        <div class="filter-stats-container">
+            <!-- Filtros de fecha -->
+            <div class="date-filter">
+                <div class="filter-row">
+                    <div class="filter-label">期間</div>
+                    <div class="date-inputs">
+                        <input type="date" value="2025-06-01">
+                        <span>〜</span>
+                        <input type="date" value="2025-06-01">
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-label">月</div>
+                    <div class="month-buttons">
+                        <button class="month-btn">7月</button>
+                        <button class="month-btn">8月</button>
+                        <button class="month-btn">9月</button>
+                        <button class="month-btn">10月</button>
+                        <button class="month-btn">11月</button>
+                        <button class="month-btn">12月</button>
+                        <button class="month-btn">1月</button>
+                        <button class="month-btn">2月</button>
+                        <button class="month-btn">3月</button>
+                        <button class="month-btn">4月</button>
+                        <button class="month-btn">5月</button>
+                        <button class="month-btn active">6月</button>
+                        <button class="month-btn">当月</button>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-label">曜日</div>
+                    <div class="weekday-buttons">
+                        <button class="weekday-btn">□ 日</button>
+                        <button class="weekday-btn">□ 月</button>
+                        <button class="weekday-btn">□ 火</button>
+                        <button class="weekday-btn">□ 水</button>
+                        <button class="weekday-btn">□ 木</button>
+                        <button class="weekday-btn">□ 金</button>
+                        <button class="weekday-btn">□ 土</button>
+                    </div>
+                </div>
+                <button class="submit-btn">抽出する</button>
+            </div>
+
+            <!-- Estadísticas principales (AL LADO DERECHO EN DESKTOP) -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">来店人数</div>
+                    <div class="stat-value">23人</div>
+                    <div class="stat-change positive">前年比比: -0.7%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">リピーター人数</div>
+                    <div class="stat-value">16人</div>
+                    <div class="stat-change positive">前年比比: -1%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">新規顧客人数</div>
+                    <div class="stat-value">7人</div>
+                    <div class="stat-change positive">前年比比: -0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">総売上</div>
+                    <div class="stat-value">¥45,670</div>
+                    <div class="stat-change negative">前年比比: +0.8%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">平均客単価</div>
+                    <div class="stat-value">¥5,670</div>
+                    <div class="stat-change negative">前年比比: +0.6%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primera fila de gráficos -->
+        <div class="charts-grid">
+            <!-- Gráfico de tendencia de ventas -->
+            <div class="chart-card">
+                <div class="chart-title">売上推移</div>
+                <div class="line-chart">
+                    <canvas id="salesTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Distribución por edad -->
+            <div class="chart-card">
+                <div class="chart-title">年齢層分布</div>
+                <div class="age-distribution">
+                    <div class="age-bar">
+                        <div class="age-label">10代</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 15%;"></div>
+                        </div>
+                        <div class="age-count">3人</div>
+                    </div>
+                    <div class="age-bar">
+                        <div class="age-label">20代</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 25%;"></div>
+                        </div>
+                        <div class="age-count">5人</div>
+                    </div>
+                    <div class="age-bar">
+                        <div class="age-label">30代</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 35%;"></div>
+                        </div>
+                        <div class="age-count">7人</div>
+                    </div>
+                    <div class="age-bar">
+                        <div class="age-label">40代</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 10%;"></div>
+                        </div>
+                        <div class="age-count">2人</div>
+                    </div>
+                    <div class="age-bar">
+                        <div class="age-label">50代</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 15%;"></div>
+                        </div>
+                        <div class="age-count">3人</div>
+                    </div>
+                    <div class="age-bar">
+                        <div class="age-label">60代以上</div>
+                        <div class="age-bar-bg">
+                            <div class="age-bar-fill" style="width: 15%;"></div>
+                        </div>
+                        <div class="age-count">3人</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Segunda fila de gráficos -->
+        <div class="charts-grid">
+            <!-- Composición de menú -->
+            <div class="chart-card">
+                <div class="chart-title">メニュー別売上構成</div>
+                <div style="width: 250px; margin: 0 auto;">
+                    <canvas id="menuPieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Categorías de productos -->
+            <div class="chart-card">
+                <div class="chart-title">商品カテゴリー別割合</div>
+                <div style="width: 250px; margin: 0 auto;">
+                    <canvas id="productPieChart"></canvas>
+                </div>
+                <div class="product-stats">
+                    <div class="product-stat">
+                        <div class="product-stat-label">商品総額</div>
+                        <div class="product-stat-value">7</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="product-stat-label">総販売数</div>
+                        <div class="product-stat-value">226</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="product-stat-label">平均単価</div>
+                        <div class="product-stat-value">¥2,270</div>
+                    </div>
+                    <div class="product-stat">
+                        <div class="product-stat-label">成長倍率</div>
+                        <div class="product-stat-value">3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tercera fila de gráficos -->
+        <div class="charts-grid">
+            <!-- Nuevos vs Repetidores -->
+            <div class="chart-card">
+                <div class="chart-title">新規/リピート推移</div>
+                <div class="bar-chart-container">
+                    <canvas id="repeatNewChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Ranking de staff -->
+            <div class="chart-card">
+                <div class="chart-title">スタッフ別売上ランキング</div>
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>順位</th>
+                            <th>スタッフ</th>
+                            <th>売上</th>
+                            <th>客数</th>
+                            <th>客単価</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rank-badge rank-1">1</span></td>
+                            <td>山田 花子</td>
+                            <td>¥65,100</td>
+                            <td>5</td>
+                            <td>¥12,100</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-2">2</span></td>
+                            <td>鈴木 太郎</td>
+                            <td>¥25,100</td>
+                            <td>3</td>
+                            <td>¥5,100</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-3">3</span></td>
+                            <td>田中 太郎</td>
+                            <td>¥5,100</td>
+                            <td>2</td>
+                            <td>¥2,550</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-4">4</span></td>
+                            <td>佐藤 健太</td>
+                            <td>¥0</td>
+                            <td>0</td>
+                            <td>¥0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-5">5</span></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript externo -->
+    <script src="dashboard.js"></script>
+</body>
+</html>
